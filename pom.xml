@@ -15,6 +15,7 @@
         <module>A_Weather-server</module>
         <module>B_Companies-server</module>
         <module>C_Travel-agency-server</module>
+        <module>common</module>
     </modules>
 
     <properties>

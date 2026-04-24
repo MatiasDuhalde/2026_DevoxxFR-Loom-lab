@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
     <title>Travel Booking Demo</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
-          integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+          integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" rel="stylesheet">
     <script>
         window.onload = async () => {
 
@@ -78,15 +78,14 @@
                                 td.innerHTML = value;
                                 tr.append(td);
                             };
-                            // FIXME: Displaying travels
-                            if (response.travel.travel.from) {
-                                addTableData(response.travel.travel.from.name);
+                            if (response.travel.simpleFlight) {
+                                addTableData(response.travel.simpleFlight.from.name);
                                 addTableData("-");
-                                addTableData(response.travel.travel.to.name);
+                                addTableData(response.travel.simpleFlight.to.name);
                             } else {
-                                addTableData(response.travel.travel.flight1.from.name);
-                                addTableData(response.travel.travel.flight1.to.name);
-                                addTableData(response.travel.travel.flight2.to.name);
+                                addTableData(response.travel.multilegFlight.flight1.from.name);
+                                addTableData(response.travel.multilegFlight.flight1.to.name);
+                                addTableData(response.travel.multilegFlight.flight2.to.name);
                             }
                             addTableData(response.travel.price);
                             addTableData(response.travel.company.name);
@@ -107,29 +106,29 @@
     </style>
 </head>
 <body>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+<script crossorigin="anonymous"
         integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
-        crossorigin="anonymous"></script>
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
 <div class="container my-5">
     <h2>Where do you want to go today?</h2>
 
     <h4>Available destinations</h4>
-    <table id="cities" class="table table-sm"></table>
+    <table class="table table-sm" id="cities"></table>
     <hr class="my-1">
 
     <h4>Choose your travel</h4>
-    <div id="travel" class="container my-5">
-        <input id="from" type="text" placeholder="Where are you flying from?"/>
-        <input id="to" type="text" placeholder="Where are you doing to?"/>
+    <div class="container my-5" id="travel">
+        <input id="from" placeholder="Where are you flying from?" type="text"/>
+        <input id="to" placeholder="Where are you doing to?" type="text"/>
         <button id="flightButton">Find a travel!</button>
     </div>
 
     <hr class="my-1">
-    <table id="error" class="table table-sm"></table>
+    <table class="table table-sm" id="error"></table>
 
     <h4>Travels</h4>
-    <table id="travelTable" class="table table-sm">
+    <table class="table table-sm" id="travelTable">
         <tr>
             <th>From</th>
             <th>Through</th>
